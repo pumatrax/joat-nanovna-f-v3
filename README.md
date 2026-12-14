@@ -36,6 +36,8 @@ repeat these steps with the manufacturer's firmware.
 
 ## Source and credits
 
-The matching [source](source/) includes its original build instructions.
-Based on [JoAT SDR Antenna Analyzer](https://j0at.com/firmware/nanovna-f-v3/)
-and the GPL-3.0 NanoVNA-DipStick panel initialization. See [LICENSE](source/LICENSE).
+The JoAT SDR app and original firmware were created by [JoAT](https://j0at.com/firmware/nanovna-f-v3/).
+The original firmware did not support the `00 40 00` display on my unit; I added
+initialization support for that panel, using the GPL-3.0 NanoVNA-DipStick V0.2
+panel initialization. The matching [source](source/) includes its build
+instructions. See [LICENSE](source/LICENSE).
