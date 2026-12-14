@@ -1,43 +1,70 @@
-# JoAT SDR for NanoVNA-F V3: display compatibility test
+# NanoVNA-F V3 Screen Support
 
-This experimental build adapts JoAT SDR v1.5 for a NanoVNA-F V3 display that
-reports panel ID `00 40 00`. The original firmware started, but the display
-remained black with its backlight on.
+### JoAT SDR for the `00 40 00` screen variant
 
-## What changed
+An unofficial compatibility build for a NanoVNA-F V3 screen variant that the
+original JoAT SDR firmware did not initialize on my unit. This update adds
+support for that screen while preserving the original JoAT initialization for
+other screen IDs.
 
-- Detect the display ID at startup.
-- For `00 40 00`, use the OTM8009A initialization from the
-  [NanoVNA-DipStick V0.2 V3 release](https://github.com/HamRadioDude/NanoVNA-DipStick/tree/fv3-0.2).
-- Keep the original JoAT display initialization for other panel IDs.
-- Add USB diagnostic commands: `V` identifies this build, and `I` reports the
-  panel ID before and after initialization.
+[Download firmware](https://github.com/pumatrax/joat-nanovna-f-v3/releases/download/screen-support-v0.1/update.bin)
+| [Browse source](source/)
+| [Original JoAT SDR page](https://j0at.com/firmware/nanovna-f-v3/)
 
-## Tested
+## App screenshots
 
-On one NanoVNA-F V3 Rev.D unit previously running stock firmware 0.6.0:
+These are JoAT's official screenshots from the desktop simulator. They show the
+upstream app interface, not captures from the `00 40 00` screen variant.
 
-- The display showed the application with correct orientation and colors.
+<p align="center">
+  <img src="https://j0at.com/firmware/nanovna-f-v3/home.png" alt="JoAT SDR home screen showing popular bands" width="220">
+  <img src="https://j0at.com/firmware/nanovna-f-v3/swr.png" alt="JoAT SDR SWR chart with marker and impedance readout" width="220">
+  <img src="https://j0at.com/firmware/nanovna-f-v3/smith.png" alt="JoAT SDR Smith chart view" width="220">
+</p>
+
+## Screen variant support
+
+| Screen ID | Initialization |
+| --- | --- |
+| `00 40 00` | OTM8009A initialization adapted from NanoVNA-DipStick V0.2 |
+| Other IDs | Original JoAT SDR initialization |
+
+The firmware reads the screen ID at startup and selects the matching
+initialization. USB diagnostic commands are available: `V` identifies the
+build, and `I` reports the screen ID before and after initialization.
+
+## Verified on hardware
+
+NanoVNA-F V3, hardware Rev.D, previously running stock firmware 0.6.0:
+
+- The app displayed with the expected orientation and colors.
 - Touch input worked.
-- A calibrated 50-ohm load read approximately 1.0 SWR on the tested range.
+- After calibration, a 50-ohm load read approximately 1.0 SWR on the range checked.
 
-Other frequency ranges and features have not been independently verified on
-this unit. This is not an official JoAT, NanoVNA-DipStick, or manufacturer release.
+This is a one-unit verification. Other frequency ranges and features have not
+been independently confirmed with this screen variant.
 
 ## Install
 
 1. Keep a copy of the manufacturer's stock `update.bin` for recovery.
 2. Switch off the device, then hold the middle button while switching it on.
-3. Connect USB and copy [update.bin](https://github.com/pumatrax/joat-nanovna-f-v3/releases/download/panel-test-v0.1/update.bin) to the bootloader drive.
+3. Connect USB and copy the downloaded `update.bin` to the bootloader drive.
 4. Eject the drive and power-cycle the device.
 
-The update is experimental and is used at your own risk. To return to stock,
-repeat these steps with the manufacturer's firmware.
+**SHA-256:** `c940fd11159bdcdc2f187d1ce5d37b4bc59fbe2962d82c0196ddc3a20cce7fd0`
 
-## Source and credits
+To return to stock, repeat these steps with the manufacturer's firmware. The
+bootloader is not modified. Use this unofficial firmware at your own risk.
 
-The JoAT SDR app and original firmware were created by [JoAT](https://j0at.com/firmware/nanovna-f-v3/).
-The original firmware did not support the `00 40 00` display on my unit; I added
-initialization support for that panel, using the GPL-3.0 NanoVNA-DipStick V0.2
-panel initialization. The matching [source](source/) includes its build
-instructions. See [LICENSE](source/LICENSE).
+## Credits and license
+
+JoAT created the JoAT SDR application and original firmware. This project adds
+support for the screen variant on my unit; it does not replace or claim
+authorship of JoAT's app. The panel initialization is based on the GPL-3.0
+NanoVNA-DipStick V0.2 V3 release. See the [source](source/) and
+[license](source/LICENSE).
+
+This is an independent community build, not an official release or a product
+supported by JoAT or the NanoVNA-F manufacturer. Screenshot credit: [JoAT SDR
+firmware page](https://j0at.com/firmware/nanovna-f-v3/); screenshots are from
+the desktop simulator.

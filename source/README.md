@@ -1,11 +1,11 @@
 # JoAT SDR Antenna Analyzer firmware for the NanoVNA-F V3
 
-## Panel test build
+## Screen variant support
 
 JoAT created the JoAT SDR app and original firmware
 (https://j0at.com/firmware/nanovna-f-v3/). That firmware did not support the
 `00 40 00` display on my unit, so I added initialization support for that panel.
-This test build uses the OTM8009A register table and V3 handling from
+This screen-variant build uses the OTM8009A register table and V3 handling from
 NanoVNA-DipStick `fv3-0.2` (GPL-3.0):
 https://github.com/HamRadioDude/NanoVNA-DipStick/tree/fv3-0.2. Other panel IDs
 keep the original JoAT initialization. The USB `V` command identifies this
