@@ -28,7 +28,7 @@ this unit. This is not an official JoAT, NanoVNA-DipStick, or manufacturer relea
 
 1. Keep a copy of the manufacturer's stock `update.bin` for recovery.
 2. Switch off the device, then hold the middle button while switching it on.
-3. Connect USB and copy [update.bin](https://github.com/pumatrax/joat-nanovna-f-v3/releases/latest/download/update.bin) to the bootloader drive.
+3. Connect USB and copy [update.bin](https://github.com/pumatrax/joat-nanovna-f-v3/releases/download/panel-test-v0.1/update.bin) to the bootloader drive.
 4. Eject the drive and power-cycle the device.
 
 The update is experimental and is used at your own risk. To return to stock,
